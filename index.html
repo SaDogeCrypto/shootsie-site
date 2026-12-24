@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shootsie: a guided photo shoot on your iPhone</title>
+<meta name="description" content="Shootsie shows you each pose, takes the photo, and turns the shoot into a video ready to post. A new shoot every week.">
+<meta property="og:title" content="Shootsie">
+<meta property="og:description" content="A guided photo shoot on your iPhone. New shoot every week.">
+<meta property="og:image" content="https://shootsie.app/img/share.jpg">
+<meta property="og:url" content="https://shootsie.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf5f2">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Shootsie</a></div></header>
+<main>
+<section class="hero wrap">
+  <div>
+    <h1>Your photo shoot, directed.</h1>
+    <p>Shootsie shows you the pose, tells you how to hit it, and takes the photo. A few shots later you have a video ready to post.</p>
+    <span class="soon">Coming soon to iPhone</span>
+  </div>
+  <div class="finder" id="finder" role="img" aria-label="A model moving through Shootsie poses: big smile, chin up, head tilt, eyes closed and laugh">
+    <img class="on" src="/img/big-smile.jpg" alt="" data-cue="Big smile">
+    <img src="/img/chin-up.jpg" alt="" data-cue="Chin up">
+    <img src="/img/head-tilt.jpg" alt="" data-cue="Head tilt">
+    <img src="/img/eyes-closed.jpg" alt="" data-cue="Eyes closed">
+    <img src="/img/laugh.jpg" alt="" data-cue="Laugh">
+    <div class="cue" id="cue" aria-hidden="true">Big smile</div>
+  </div>
+</section>
+<section class="how">
+  <div class="wrap">
+    <img src="/img/hero.jpg" alt="Portrait of a model in warm studio light" loading="lazy">
+    <div>
+      <h2>No photographer needed</h2>
+      <ol>
+        <li><h3>Follow the pose</h3><p>Each shot has a picture to copy and a voice telling you what to do.</p></li>
+        <li><h3>Hold still</h3><p>Shootsie helps you line up, then takes the photo for you.</p></li>
+        <li><h3>Post the video</h3><p>Your shots are cut into a finished video you can save or share to TikTok.</p></li>
+        <li><h3>Come back next week</h3><p>There is a new shoot every week, with new poses and a new look.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="private wrap">
+  <h2>Your photos stay yours</h2>
+  <p>There is no account to make. Your photos and videos stay on your iPhone unless you choose to share them.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Creative Technology LLC</span></div></footer>
+<script>
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const shots = [...document.querySelectorAll("#finder img")], cue = document.getElementById("cue");
+  let i = 0;
+  setInterval(() => {
+    shots[i].classList.remove("on");
+    i = (i + 1) % shots.length;
+    shots[i].classList.add("on");
+    cue.textContent = shots[i].dataset.cue;
+  }, 1800);
+}
+</script>
+</body>
+</html>
