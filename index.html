@@ -10,19 +10,19 @@
 <meta property="og:image" content="https://shootsie.app/img/share.jpg">
 <meta property="og:url" content="https://shootsie.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbf5f2">
-<link rel="icon" href="/img/icon.png">
+<meta name="theme-color" content="#fff4e8">
+<link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">Shootsie</a></div></header>
 <main>
 <section class="hero wrap">
   <div>
+    <div class="logo" role="img" aria-label="Shootsie"><img src="/img/sticker-base.webp" width="1056" height="462" alt=""><img class="spark" src="/img/sticker-star.webp" width="1056" height="462" alt=""></div>
     <h1>Your photo shoot, directed.</h1>
     <p>Shootsie shows you the pose, tells you how to hit it, and takes the photo. A few shots later you have a video ready to post.</p>
-    <span class="soon">Coming soon to iPhone</span>
+    <span class="sticker soon">Coming soon to iPhone</span>
   </div>
   <div class="finder" id="finder" role="img" aria-label="A model moving through Shootsie poses: big smile, chin up, head tilt, eyes closed and laugh">
     <img class="on" src="/img/big-smile.jpg" alt="" data-cue="Big smile">
@@ -30,11 +30,11 @@
     <img src="/img/head-tilt.jpg" alt="" data-cue="Head tilt">
     <img src="/img/eyes-closed.jpg" alt="" data-cue="Eyes closed">
     <img src="/img/laugh.jpg" alt="" data-cue="Laugh">
-    <div class="cue" id="cue" aria-hidden="true">Big smile</div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11V4Q0 0 6 0H17M83 0H94Q100 0 100 4V11M100 89V96Q100 100 94 100H83M17 100H6Q0 100 0 96V89"/></svg>
+    <div class="cue" aria-hidden="true"><span class="sticker" id="cue">Big smile</span></div>
   </div>
 </section>
-<section class="how">
-  <div class="wrap">
+<section class="how wrap">
     <img src="/img/hero.jpg" alt="Portrait of a model in warm studio light" loading="lazy">
     <div>
       <h2>No photographer needed</h2>
@@ -45,23 +45,26 @@
         <li><h3>Come back next week</h3><p>There is a new shoot every week, with new poses and a new look.</p></li>
       </ol>
     </div>
-  </div>
 </section>
 <section class="private wrap">
+  <div>
   <h2>Your photos stay yours</h2>
   <p>There is no account to make. Your photos and videos stay on your iPhone unless you choose to share them.</p>
+  </div>
+  <img src="/img/app-icon.png" width="240" height="240" alt="Shootsie app icon">
 </section>
 </main>
 <footer><div class="wrap"><span>© 2026 Creative Technology LLC</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></div></footer>
 <script>
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const shots = [...document.querySelectorAll("#finder img")], cue = document.getElementById("cue");
+  const shots = [...document.querySelectorAll("#finder > img")], cue = document.getElementById("cue");
   let i = 0;
   setInterval(() => {
     shots[i].classList.remove("on");
     i = (i + 1) % shots.length;
     shots[i].classList.add("on");
     cue.textContent = shots[i].dataset.cue;
+    cue.classList.remove("pop"); void cue.offsetWidth; cue.classList.add("pop");
   }, 1800);
 }
 </script>
